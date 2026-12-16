@@ -1,0 +1,96 @@
+{
+  "_주석_source": "naver = 네이버항공권 크롤링(권장) / amadeus = 공식 API(.env 키 필요) / mock = 가짜 데이터",
+  "source": "naver",
+
+  "_주석_extraRoutes": "기본 출발지(origin)가 아닌 노선. 출발 공항은 src/airports.js 의 ORIGINS, 도착 공항은 AIRPORTS 에 있어야 한다.",
+  "extraRoutes": [{ "origin": "GMP", "destination": "CJU" }],
+
+  "_주석_range": "날짜 격자 수집. 앞으로 horizonDays 일 × 체류 전부를 노선당 몇 번의 호출로 받는다. refreshHours 안에 다 받은 노선은 건너뛴다.",
+  "range": { "horizonDays": 180, "refreshHours": 12 },
+  "calendar": { "refreshHours": 24 },
+  "_주석_direct": "직항만 거른 날짜 격자. '직항만' 비교와 날짜별 가격의 '직항은 얼마' 에 쓴다. 다른 수집을 다 끝낸 뒤에 받는다.",
+  "direct": { "refreshHours": 24 },
+
+  "_주석_share": "여러 PC(클라우드 수집기 포함)가 함께 모을 때. 노선을 이름으로 나눠 맡고, 자기 몫을 다 끝낸 PC 는 남의 몫 중 받을 때가 stealAfterMinutes 넘게 지난 노선을 거든다. 기록이 사이트를 거쳐 오는 데 10분쯤 걸리므로 그보다 넉넉히 둔다.",
+  "share": { "stealAfterMinutes": 40 },
+
+  "_주석_live": "실제 검색으로 일반가(모든 결제수단)를 확인한다. 노선마다 저장값이 싼 표부터 최대 maxTries 개. validHours 가 지난 값은 화면에서 '확인 전' 으로 돌아간다.",
+  "_주석_live_동시": "concurrency = 동시에 돌릴 검색 수. 네이버가 검색을 50건쯤에서 끊으므로 searchesPerRun 에서 새 노선을 멈추고 restSeconds 쉰다. reuseMinutes 안에 확인한 표는 다시 검색하지 않는다.",
+  "live": { "refreshHours": 24, "validHours": 36, "maxTries": 3, "routesPerRun": 60, "concurrency": 5, "searchesPerRun": 36, "restSeconds": 60, "reuseMinutes": 60 },
+
+  "_주석_overnight": "1박 2일 기준. 편도 비행이 maxFlightHours 시간을 넘을 노선은 모으지 않고, 실제 항공편으로 현지에 minGroundHours 시간 이상 머물고 다음날 안에 돌아오는 표만 인정한다.",
+  "overnight": { "maxFlightHours": 4.5, "minGroundHours": 18 },
+
+  "_주석_partner": "Travelpayouts Data API 대조 가격. .env 에 TRAVELPAYOUTS_TOKEN 이 있을 때만 받는다.",
+  "partner": { "refreshHours": 24, "delayMs": 100 },
+
+  "_주석_auto": "백그라운드 수집. 실측: 쉰 뒤 첫 묶음은 ~330회까지 통과하지만 지속 가능한 건 150회/150초(초당 ~1.0건)다. 토큰 버킷이라 통과한 건수만큼만 다음에 받는다.",
+  "auto": { "enabled": true, "burstStart": 150, "burstMin": 60, "burstMax": 200, "restSeconds": 150, "restMinSeconds": 120, "restMaxSeconds": 600, "blockRestSeconds": 300 },
+
+  "_주석_naver": "네이버는 연속 호출 ~280회에서 응답을 끊는다. maxCallsPerRun 만큼만 돌고 커서를 남겨 다음 실행에서 이어받는다. headless 는 차단되므로 false 고정.",
+  "naver": {
+    "_주석_offscreen": "수집용 Chrome 창을 화면 밖으로 밀어 둔다. headless 는 차단되므로 창 자체는 진짜로 띄우되 눈에만 안 보이게 한다. 창이 뜨는 걸 직접 보고 싶으면 false.",
+    "offscreen": true,
+    "delayMs": 700,
+    "jitterMs": 600,
+    "callTimeoutMs": 15000,
+    "concurrency": 5,
+    "maxCallsPerRun": 260,
+    "abortAfterConsecutiveFailures": 8,
+    "historyPeriod": 180,
+    "headless": false
+  },
+
+  "origin": "ICN",
+  "currency": "KRW",
+  "adults": 1,
+
+  "_주석_tripTypes": "RT=왕복, OW=편도. 둘 다 넣으면 호출 수가 2배가 됩니다.",
+  "tripTypes": ["RT"],
+
+  "_주석_scan": "전체 목적지를 얕게 훑을 때의 출발일. 체류일수는 호출 한 번에 전부 딸려오므로 지정하지 않는다.",
+  "scan": { "offsets": [21, 45, 75] },
+
+  "_주석_depth": "목적지 하나를 촘촘히 볼 때(--dest=NRT) 훑을 연속 구간. fromOffset 일 뒤부터 days 일간.",
+  "depth": { "fromOffset": 7, "days": 30 , "fillMissing": true },
+
+  "_주석_departOffsets": "목적지 하나를 촘촘히 볼 때(--dest=NRT) 쓰는 출발일 조합. 상세 격자의 세로축이 된다.",
+  "departOffsets": [14, 21, 30, 45, 60, 90],
+
+  "_주석_stayNights": "비교할 체류 박수 1~14박. 1박은 overnight 기준을 통과한 노선만 모은다. minPricesByDate 가 대부분을 한 번에 주고, 빠지는 값(11·13박)만 depth 모드에서 따로 채운다.",
+  "stayNights": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+
+  "nonStopOnly": false,
+  "maxOffersPerCall": 5,
+
+  "_주석_destinations": "감시할 목적지. src/airports.js 에 있는 IATA 코드만 사용하세요.",
+  "destinations": ["NRT","HND","KIX","FUK","CTS","OKA","NGO","KKJ","NGS","KMJ","KOJ","OIT","HSG","MYJ","TAK","TKS","KCZ","HIJ","UBJ","OKJ","IZO","YGJ","KMQ","TOY","KIJ","FSZ","SDJ","FKS","GAJ","AOJ","AXT","HKD","AKJ","OBO","KUH","MMB","ISG","MMY","ASJ","TSJ","FUJ","TPE","KHH","HKG","MFM","PVG","PEK","CAN","BKK","CNX","HKT","SGN","HAN","DAD","CXR","PQC","SIN","KUL","DPS","CGK","MNL","CEB","PNH","REP","VTE","ULN","TAS","ALA","DEL","KTM","CMB","MLE","DXB","AUH","DOH","IST","LHR","CDG","FRA","MUC","AMS","FCO","MXP","BCN","MAD","LIS","ZRH","VIE","PRG","BUD","WAW","HEL","LAX","SFO","SEA","JFK","ORD","HNL","YVR","YYZ","GUM","SPN","SYD","MEL","BNE","AKL","NAN","SZX","CTU","XIY","HGH","NKG","TAO","TSN","WUH","CKG","KMG","HRB","SHE","DLC","CSX","XMN","SYX","HAK","YNT","WEH","DMK","KBV","USM","UTP","HDY","PEN","LGK","BKI","SUB","BWN","RGN","CRK","KLO","TAG","PPS","DVO","HUI","VII","BOM","MAA","BLR","HYD","CCU","DAC","ISB","RUH","JED","KWI","BAH","MCT","TLV","CPH","ARN","OSL","DUB","MAN","BRU","GVA","ATH","OPO","VCE","NAP","KRK","ZAG","OTP","TLL","RIX","BOS","IAD","ATL","DFW","LAS","SAN","PDX","YYC","YUL","MEX","CUN","GRU","LIM","SCL","PER","ADL","CHC","PPT","GYD","TBS","FRU","VVO","CAI","ADD","JNB","NBO"],
+
+  "_주석_usePriceMetrics": "Amadeus Flight Price Analysis(실거래 가격 사분위수) 사용 여부. 노선당 주 1회만 호출합니다.",
+  "usePriceMetrics": true,
+  "useInspirationScan": false,
+
+  "_주석_requestDelayMs": "테스트 환경 레이트리밋(초당 10회) 대비 여유값",
+  "requestDelayMs": 300,
+
+  "_주석_monthlyCallBudget": "무료 티어 월 한도. 초과가 예상되면 경고합니다.",
+  "monthlyCallBudget": 1800,
+
+  "_주석_fx": "Amadeus 가 KRW 이외 통화로 응답할 때 환산에 쓰는 환율(1 외화 = ? 원)",
+  "fx": { "EUR": 1500, "USD": 1380, "JPY": 9.2, "GBP": 1750 },
+
+  "_주석_expectedHorizonDays": "노선의 '보통 날' 가격을 뽑을 때 볼 출발일 범위(일). 목적지마다 모은 기간이 달라도 같은 창으로 잘라 공평하게 비교한다.",
+  "expectedHorizonDays": 180,
+  "minDatesForExpected": 5,
+
+  "_주석_matrixExtraCheapDates": "격자에서, 칸이 하나뿐이어도 중앙값보다 싼 날짜를 몇 개까지 더 보여줄지.",
+  "matrixExtraCheapDates": 12,
+
+  "_주석_judge": "판정 기준. 같은 표의 지난 pastDays 일 가격과 견준다. 기록이 minDays 일보다 적으면 판정하지 않는다.",
+  "judge": { "pastDays": 180, "minDays": 10 },
+
+  "_주석_freshnessDays": "가장 최근 관측일 기준 며칠 이내 데이터만 현재가로 인정할지. 오래된 이력이 섞이는 것을 막는다.",
+  "freshnessDays": 3,
+
+  "serverPort": 5137
+}

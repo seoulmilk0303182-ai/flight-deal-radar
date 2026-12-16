@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "freeflight",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // 화면 파일. npm run site:build 가 만든다. 파일 요청은 무료 한도에 들지 않는다.
+  "assets": { "directory": "dist" },
+  "d1_databases": [{ "binding": "DB", "database_name": "flight-deal-radar", "database_id": "a9cfca7a-61dd-4eea-bfbf-1c705bcd3ffd" }],
+  "kv_namespaces": [{ "binding": "STORE", "id": "c81d39ad2e6946e89de9e82607d0a8cb" }],
+  "observability": { "enabled": true },
+  // "1" 이면 비밀번호 없이 누구나 본다. "0" 으로 바꿔 다시 올리면 .env 의 FDR_SITE_PASSWORD 를 묻는다.
+  "vars": { "PUBLIC": "1" }
+}

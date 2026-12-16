@@ -1,0 +1,36 @@
+{
+  "name": "flight-deal-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "인천발 항공권 현재가를 분기 평균·실거래 사분위수와 비교해 가성비 순으로 정렬해주는 로컬 대시보드",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:hidden": "node bin/server.mjs start",
+    "stop": "node bin/server.mjs stop",
+    "desktop-buttons": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File bin/desktop-buttons.ps1",
+    "collect": "node src/collect.js",
+    "collect:cloud": "node bin/collector.js",
+    "collect:verify": "node src/collect.js --mode=verify",
+    "collect:calendar": "node src/collect.js --mode=calendar",
+    "plan": "node src/collect.js --dry-run",
+    "test": "node --test",
+    "probe:ops": "node tools/probe-ops.js",
+    "probe:minprices": "node tools/probe-minprices.js",
+    "probe:travelpayouts": "node tools/probe-travelpayouts.js",
+    "probe:tripdays": "node tools/probe-tripdays.js",
+    "probe:batch": "node tools/probe-batch.js",
+    "probe:accuracy": "node tools/probe-accuracy.js",
+    "probe:direct": "node tools/probe-direct.js",
+    "probe:dump": "node tools/probe-naver.js --show",
+    "site:build": "node cloud/build.mjs",
+    "site:deploy": "node cloud/deploy.mjs",
+    "site:login": "node cloud/node_modules/wrangler/bin/wrangler.js login"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}

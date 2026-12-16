@@ -1,0 +1,17 @@
+node_modules/
+.env
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/probe/
+cloud/dist/
+cloud/.extension/
+cloud/.wrangler/
+cloud/.dev.vars
+data/*.zip
+data/*.log
+data/probe-ops/
+cloud/node_modules/
+# 프로젝트와 상관없는 개인 파일 — 저장소(특히 공개)에 올라가지 않게
+대글-기말공부/
+*.pdf

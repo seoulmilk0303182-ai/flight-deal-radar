@@ -1,0 +1,5 @@
+# 윈도우에서 커밋해도 리눅스(GitHub Actions · 오라클)에서 그대로 돌게, 셸 스크립트와 워크플로는 LF 로 둔다.
+*.sh  text eol=lf
+*.yml text eol=lf
+# 배치 파일은 cmd.exe 가 읽으므로 CRLF
+*.bat text eol=crlf

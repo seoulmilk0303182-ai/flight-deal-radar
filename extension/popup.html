@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>항공권 가격 수집 도구</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1a1d24; --sub: #5c6675; --line: #dfe3ea; --accent: #3b5bdb; --on: #fff; --bg: #fff; --soft: #f4f6fa; --warn: #b45309; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e8ebf1; --sub: #a3acba; --line: #333a47; --accent: #7c9cff; --on: #10131a; --bg: #171a21; --soft: #20242e; --warn: #fbbf24; } }
+  body { width: 310px; margin: 0; padding: 16px; box-sizing: border-box; font: 14px/1.6 system-ui, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); word-break: keep-all; }
+  h1 { margin: 0 0 10px; font-size: 14px; color: var(--sub); }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--sub); font-size: 13px; }
+  .big { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .code { font: 700 26px/1.2 Consolas, monospace; letter-spacing: .14em; }
+  .warn { color: var(--warn); font-size: 13px; }
+  .update { margin: 12px 0 0; }
+  ul { margin: 0 0 14px; padding: 10px 12px 10px 28px; background: var(--soft); border-radius: 8px; font-size: 13px; }
+  label { display: block; font-size: 13px; margin-bottom: 4px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  button { width: 100%; font: inherit; padding: 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  button.main { background: var(--accent); border-color: var(--accent); color: var(--on); font-weight: 600; }
+  button:disabled { opacity: .6; cursor: default; }
+  a { color: var(--accent); }
+</style>
+<h1>✈ 항공권 가격 수집 도구</h1>
+<div id="view"></div>
+<script type="module" src="popup.js"></script>
+</html>
